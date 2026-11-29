@@ -1,6 +1,6 @@
 // Lecture-18 //
 
-
+David Gale, Lloyd Shapley[Gale Shapley Theorem: Stable Marriage Theorem (1962)]
 
 Social Networks and Stable Marriages:	One of the theories in graph theory is called the handshake theorem, which says that when a group of people
 					meet and some of them shake hands, the total number of handshakes will always be even.
@@ -94,5 +94,157 @@ Social Networks and Stable Marriages:	One of the theories in graph theory is cal
 												}
 												console.log(triangles);
 												console.log("Total:", triangles.length);
-											
-											// NOTE: Our graph has 10 vertices, 45 total edges, 36 red edges, 9 blue edges, 71 monochromatic triangle //
+												
+												// NOTE: Our graph has 10 vertices, 45 total edges, 36 red edges, 9 blue edges, 71 monochromatic triangle //
+
+					III.	The Stable Marriage: suppose we have two groups, Group1(G₁) and Group2(G₂).
+							G₁={3,1,7}
+								G₂={4,5,7,9,1,2,3}
+
+							// NOTE:	Since 3,1,7 appear in both Group1 and Group2, we need to decide whether matching is between distinct individuals or simply numberical labels. //
+							
+							// NOTE:	Normally we would add a bipartite network for visual repersentation, but instead we will show every possible connection via text. //
+
+							So we have G₁=
+									G₂={4b,5b,7b,9b,1b,2b,3b}
+
+							// NOTE:	Notice this is a subscript as "^b" is a superscript. Also, keep in mind 3a, and 3b are different people. //
+
+							Next, lets establish all of the possible connections	3a:4b,5b,7b,9b,1b,2b,3b
+														1a:4b,5b,7b,9b,1b,2b,3b
+														7a:4b,5b,7b,9b,1b,2b,3b
+																	// NOTE: every connection is equal. // 
+																	
+																	P(i)=1/7,
+																	so,
+																	//	P=	[1/7 1/7 1/7 1/7 1/7 1/7 1/7]
+																			[1/7 1/7 1/7 1/7 1/7 1/7 1/7]
+																			[1/7 1/7 1/7 1/7 1/7 1/7 1/7]	//
+																		
+																		P=	[.142857 .142857 .142857 .142857 .142857 .142857 .142857]
+																			[.142857 .142857 .142857 .142857 .142857 .142857 .142857]
+																			[.142857 .142857 .142857 .142857 .142857 .142857 .142857]
+																											therefore,	P(j)=0.142857,
+																													P(j)=14.2857%
+
+																			If 3, 1, or 7 must choose a different individual from Group2, which is called a one-to-one matching model,
+																			then we condition a three selections being different, which means there are 210 likely one-to-one matchings,
+																			so,	P(M)=1/216
+																				P(M)≈0.0047619048	
+
+																				// NOTE:	that is approximately 0.47619% for each particular matching. Which can be divided by proving our Base-10 proposition. //
+																				
+																				// NOTE:	Result:	Group1 = 3 people
+																							Group2 = 7 people
+																							Possible Connections = 21
+																							Individual Connection Probability = 0.142857
+																							One-To-One matchings = 216
+																							Probability of each matching = 0.004762	//
+																				// Javascript for First Example:
+																							
+																							// GROUPS
+																							let group1 = [3,1,7];
+																							let group2 = [4,5,7,9,1,2,3];
+
+																							// BUILD ALLOWED CONNECTIONS
+																							let connections = group1.map(a =>
+    																								group2.filter(b => true)
+																							);
+
+																							// INDIVIDUAL CONNECTION PROBABILITY
+																							let probabilities = connections.map(row =>
+    																								row.map(() => 1 / row.length)
+																							);
+
+																							// COUNT POSSIBLE ONE-TO-ONE MATCHINGS
+																							let matchings = [];
+
+																							function match(i, chosen) {
+    																								if (i === group1.length) {
+        																								matchings.push([...chosen]);
+        																								return;
+    																								}
+
+																								connections[i].forEach(b => {
+        																								if (!chosen.includes(b)) {
+            																									match(i + 1, [...chosen, b]);
+        																								}
+    																								});
+																							}
+
+																							match(0, []);
+
+																							// DISPLAY RESULTS
+																							console.log("Group1:", group1);
+																							console.log("Group2:", group2);
+																							console.log("Allowed connections:", connections);
+																							console.log("Probability matrix:", probabilities);
+																							console.log("Total connections:",
+    																								connections.reduce((sum, row) => sum + row.length, 0));
+																							console.log("Total matchings:", matchings.length);
+																							console.log("Probability per connection:", 1 / group2.length);
+																							console.log("Probability per matching:", 1 / matchings.length);
+																							console.log("All matchings:", matchings);
+
+
+							Now, suopose we do not let any choose itself // NOTE: supposing that 3 couldn't choose 3, 1 couldn't choose 1, and 7 couldn't choose 7.	//
+								That means Group1 =	3: [4,5,7,9,1,2]
+											1: [4,5,7,9,2,3]
+											7: [4,5,9,1,2,3]
+													// NOTE: each can now only choose one of six options from Group2. //
+													that is 3·6=18
+
+													so, P(j)=1/6=0.1666667
+																P=	[0.1666667 0.1666667 0.1666667 0.1666667 0.1666667 0.1666667 0]
+																	[0.1666667 0.1666667 0.1666667 0.1666667 0 0.1666667 0.1666667]
+																	[0.1666667 0.1666667 0 0.1666667 0.1666667 0.1666667 0.1666667]
+																									inclusion and exclusion=6³=216	// NOTE: six choices for each person. //
+																													216-3(36)+2(6)=120	//NOTE: 120 valid one-to-one matchings. //
+																													P(M)=1/120=0.0083333
+																																// NOTE:	Result: Group1 = 3 people
+																																			Group2 = 7 people
+																																			Possible Connections = 18
+																																			One-to-one matchings = 120
+																																			Individual connection probability = 0.1666667
+																																			Probability of each matching = 0.0083333
+																																								so,	6(0.0083333)≈1 // NOTE: the probabilty of selecting  one particular partener. //
+
+																																																			// GROUPS
+																																																			let group1 = [3,1,7];
+																																																			let group2 = [4,5,7,9,1,2,3];
+
+																																																			// BUILD ALLOWED CONNECTIONS
+																																																			let connections = group1.map(a =>
+    																																																				group2.filter(b => b !== a)
+																																																			);
+
+																																																			// INDIVIDUAL CONNECTION PROBABILITY
+																																																			let probabilities = connections.map(row =>
+    																																																				group2.map(b => row.includes(b) ? 1 / 6 : 0)
+																																																			);
+
+																																																			// COUNT POSSIBLE ONE-TO-ONE MATCHINGS
+																																																			let totalAssignments = 6 ** 3;
+
+																																																			// YOUR INCLUSION AND EXCLUSION CALCULATION
+																																																			let matchings =
+    																																																				totalAssignments - 3 * (36) + 2 * (6);
+
+																																																			// PROBABILITY OF EACH MATCHING
+																																																			let probabilityPerMatching = 1 / matchings;
+
+																																																			// DISPLAY RESULTS
+																																																			console.log("Group1:", group1);
+																																																			console.log("Group2:", group2);
+																																																			console.log("Allowed connections:", connections);
+																																																			console.log("Probability matrix:", probabilities);
+																																																			console.log("Total connections:",
+    																																																			connections.reduce((sum, row) => sum + row.length, 0));
+																																																			console.log("Total assignments:", totalAssignments);
+																																																			console.log("Inclusion and exclusion:",
+																																																				"216 - 3(36) + 2(6)");
+																																																			console.log("One-to-one matchings:", matchings);
+																																																			console.log("Individual connection probability:", 1 / 6);
+																																																			console.log("Probability of each matching:",
+																																																				probabilityPerMatching);
+
