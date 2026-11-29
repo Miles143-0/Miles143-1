@@ -3,7 +3,7 @@
 
 
 The Joy of Differencial Calculus:
-					Differencial Calculus is the mathematics of change, it allows us to understand how quickly things change.
+					// Differencial Calculus is the mathematics of change, it allows us to understand how quickly things change.
 						Suppose 3,1,7,4,5,7,9,1,2,3 // Lets treat each position as an x-coordinate and each digit as a
 						y-value. // 		so,	1. x=1, y=3 Δy=-2
 										2. x=2, y=1 Δy=+6
@@ -22,7 +22,7 @@ The Joy of Differencial Calculus:
 
 											for (let i = 0; i < n.length -1; i++) {
 												console.log(n[i+1]-n[i]);
-												}	//
+												}	// //
 											
 
 					// NOTE:	Δ=Delta, which is the symbol for Differential calculus.consider,	f(x)=x²	//
