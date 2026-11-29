@@ -25,4 +25,36 @@ The Joy of Differencial Calculus:
 												}	//
 											
 
-					// NOTES:	Δ=Delta, which is the symbol for Differential calculus.consider,	f(x)=x²	//
+					// NOTE:	Δ=Delta, which is the symbol for Differential calculus.consider,	f(x)=x²	//
+
+					I.	// NOTE: An example of Calculus is finding a sample space. //
+						Suppose we have Group1 and Group2 which have a notation of which are aᵢ∈a, bⱼ∈b and
+										G₁=a={3a,1a,7a},
+											G₂=b={4b,5b,7b,9b,1b,2b,3b} while our rule is aᵢ≠bⱼ
+					
+					// NOTE: this means a starting number cannot connect to itself. This notation will be used when constructing our probability matrix. //
+
+					S₃={4,5,7,9,1,2} 
+					S₁={4,5,7,9,2,3}
+					S₇={4,5,9,1,2,3}
+							// NOTE: each has six possibile outcomes //
+						P(individual connection)=1/6
+							P=16.67%
+					II.	So now we have S₃, S₁, S₇, our event(E), since 3,1, or 7 cannot choose itself we can use the numbers 4,5,9,2.
+	
+						E={4,5,9,2},
+								The probability of a permitted destination is P(E)=|E|/|S|,
+														therefore P(E)=4/7=57.14%
+						Now, lets look at E₃, E₁, E₇,
+							E₃={4,5,7,9,1,2)
+							E₁={4,5,7,9,2,3}
+							E₇={4,5,9,1,2,3}
+									// NOTE: each has a probability of 6/7, and each have a total event probability of 85.71% //
+									
+							E₃ can choose from 4,5,7 which is 33.33%, 
+							E₁ can choose from 4,5,7 which is 33.33%,
+							E₇ can choose from 9,1,2,3 which is 25%
+												// NOTE: each 4,5,7 and 9,1,2,3 choices are event choices, 
+					
+
+					
