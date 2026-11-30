@@ -33,7 +33,7 @@ The Joy of Differencial Calculus:
 											G₂=b={4b,5b,7b,9b,1b,2b,3b} while our rule is aᵢ≠bⱼ
 					
 					// NOTE: this means a starting number cannot connect to itself. This notation will be used when constructing our probability matrix. //
-
+					While our rule for these spaces is E=S₃∩S₁∩S₇,
 					S₃={4,5,7,9,1,2} 
 					S₁={4,5,7,9,2,3}
 					S₇={4,5,9,1,2,3}
@@ -54,7 +54,93 @@ The Joy of Differencial Calculus:
 							E₃ can choose from 4,5,7 which is 33.33%, 
 							E₁ can choose from 4,5,7 which is 33.33%,
 							E₇ can choose from 9,1,2,3 which is 25%
-												// NOTE: each 4,5,7 and 9,1,2,3 choices are event choices, 
-					
+												// NOTE: each 4,5,7 and 9,1,2,3 choices are event choices //
 
-					
+					III. Next, lets continue and define our destination D(3a)={4,5,7}
+												D(1a)={4,5,7}
+													D(7a)={9,1,2,3}
+
+						next, lets define our destination function D(3a)={4b,5b,7b}
+												D(1a)={4b,5b,7b}
+													D(7a)={9b,1b,2b,3b}			
+																MD=	[1 1 1 0 0 0 0]
+																	[1 1 1 0 0 0 0]
+																	[0 0 0 1 1 1 1]
+																	// NOTE: ROW ORDER 3a,1a,7a COLUMN ORDER 4b,5b,7b,9b,1b,2b,3b. 1=included in your destination set. 0=not included in your destination set. //
+
+																	Each rows probability is	P(3a)=1/3,
+																					P(1a)=1/3,
+																					P(7a)=1/4 which is PD=	[ .3333 .3333 .3333 0 0 0 0]
+																								[ .3333 .3333 .3333 0 0 0 0]
+																								[ 0 0 0 .25 .25 .25 .25]
+																											// NOTE: each row sums to 1. Also this matrix is the decimal equivilent of .3333 being 1/3 and .25 being 1/4 //
+
+																											// ==========================================
+																											// IV. TOURNAMENTS AND KING CHICKENS THEORY
+																											// ==========================================
+
+																											// 1. Define our groups
+																											const G1 = ["3a", "1a", "7a"];
+
+																											const G2 = ["4b", "5b", "7b", "9b", "1b", "2b", "3b"];
+
+																											// 2. Define our sample spaces
+																											const S = {
+    																												3: [4, 5, 7, 9, 1, 2],
+    																												1: [4, 5, 7, 9, 2, 3],
+    																												7: [4, 5, 9, 1, 2, 3]
+																											};
+
+																											// 3. Define our shared event
+																											const E = S[3].filter(x =>
+    																												S[1].includes(x) && S[7].includes(x)
+																											);
+
+																											// 4. Define our destination function
+																											const D = {
+    																												"3a": ["4b", "5b", "7b"],
+    																												"1a": ["4b", "5b", "7b"],
+    																												"7a": ["9b", "1b", "2b", "3b"]
+																											};
+
+																											// 5. Construct destination matrix
+																											const MD = G1.map(start =>
+    																												G2.map(destination =>
+        																												D[start].includes(destination) ? 1 : 0
+    																												)
+																											);
+
+																											// 6. Calculate destination probabilities
+																											const probabilities = G1.map(start => ({
+    																												startingVertex: start,
+    																												selected: D[start].length,
+    																												available: S[Number(start[0])].length,
+    																												probability:
+        																											D[start].length / S[Number(start[0])].length
+																											}));
+
+																											// 7. Display results
+																											console.log("GROUP 1:", G1);
+																											console.log("GROUP 2:", G2);
+
+																											console.log("SAMPLE SPACES:", S);
+																											console.log("SHARED EVENT:", E);
+
+																											console.log("DESTINATION FUNCTION:", D);
+
+																											console.log("DESTINATION MATRIX:");
+																											console.table(
+    																												MD.map((row, i) => ({
+        																												vertex: G1[i],
+        																												"4b": row[0],
+        																												"5b": row[1],
+        																												"7b": row[2],
+        																												"9b": row[3],
+        																												"1b": row[4],
+        																												"2b": row[5],
+        																												"3b": row[6]
+    																												}))
+																											);
+
+																											console.log("DESTINATION PROBABILITIES:");
+																											console.table(probabilities);
