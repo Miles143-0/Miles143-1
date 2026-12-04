@@ -1,0 +1,86 @@
+// Lecture-19 JOM //
+
+
+
+The Joy of Approximating with Calculus:	The slope of tangent line = f'(a).
+
+					The tangent line is a straight line that touches a curve at one particular point and shows the direction the curve is moving
+					at that point. We can sue this tangent line to estimate values we don't know, predict how something will change, calculate speed
+					and acceleration, and understand the behavior of complicated curves. That straight line helps approximate the curve. // The formula
+					is L(x)=f(a)+f'(a)(x-a). //
+
+					Chains of functions means putting one function inside another function, this is called composite function.
+					Ex-1: //	Suppose g1=a={3,1,7}
+							g2=b={4,5,7,9,1,2,3}
+								now, our composite function is g1(3)=3, g1(1)=1, g1(7)=7.
+								So, g1={(3,3),(1,1),(7,7)}
+									& our second function has the set g2=b={4,5,7,9,1,2,3}
+										thus g2(3)=3, g2(1)=1, g2(7)=7,
+											& g2=b={4,5,7(7),9,1(1),2,3(3)}
+
+											let G1=a=[3,3],[1,1],[7,7]
+												];
+
+											let G2=b=[
+												4,5,[7,7],9,[1,1],2,[3,3]
+												];
+
+											console.log("G1=a=", G1);
+											console.log("G2=b=", G2);	//
+
+					Ex-2: //  Now suppose we have our values and they kept their numerical value and their group identity.
+					
+						let a;
+						let G1=a=[
+							["3a",3,3],
+							["1a",1,1],
+							["7a",7,7]
+						];
+						
+						let b;
+						let G2=b=[
+							"4b","5b",["7b",7,7],
+							"9b",["1b",1,1],"2b",["3b"3,3]
+							];
+						
+						console.log("G1=a=", G1);
+						console.log("G2=b=", G2);	//
+
+					Ex-3: Suppose we included a,b,S,E,D from our previous Lecture-18.txt file with the rule is aᵢ≠bⱼ, while our rule for these spaces is E=S₃∩S₁∩S₇.
+						
+						let a;
+						let G1=a=[
+							["3a",3,3],
+							["1a",1,1],
+							["7a",7,7]
+						];
+
+						let b;
+						let G2=b=[
+							"4b","5b",["7b",7,7],
+							"9b",["1b",1,1],"2b",["3b",3,3]
+							];
+
+						let S={
+							3:[4,5,7,9,1,2,3],
+							1:[4,5,7,9,1,2,3],
+							7:[4,5,7,9,1,2,3]
+						};
+
+						let E=S[3].filter(x =>
+						S[1].includes(x) && S[7].includes(x)
+						);
+
+						let D={
+							"3a":["4b","5b","7b"],
+							"1a":["4b","5b","7b"],
+							"7a":["9b","1b","2b","3b"]
+						};
+
+						console.log("G1=a=", G1);
+						console.log("G2=b=", G2);
+
+						console.log("Sample Spaces:", S);
+						console.log("Shared Event:", E);
+
+						console.log("Destination Function D:", D);
