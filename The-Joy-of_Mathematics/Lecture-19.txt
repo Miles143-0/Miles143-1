@@ -77,6 +77,16 @@ The Joy of Approximating with Calculus:	The slope of tangent line = f'(a).
 							"7a":["9b","1b","2b","3b"]
 						};
 
+						let t= 0;
+
+						function P(t) {
+							return {
+								time: t,
+								startingVertices: G1,
+								destinations: D
+							};
+						}
+							
 						console.log("G1=a=", G1);
 						console.log("G2=b=", G2);
 
@@ -84,3 +94,99 @@ The Joy of Approximating with Calculus:	The slope of tangent line = f'(a).
 						console.log("Shared Event:", E);
 
 						console.log("Destination Function D:", D);
+
+						console.log("Position P(t):", P(t));
+
+					Ex-4: The cow-culus problem also referred to as the cow and barn problem, the idea of finding the place where f(x) is minimized, to do so we need to find where the derivitive is 0.
+						// This example we will investigate that derivitive using position time as our centralization. //
+
+						let a;
+						let G1=a=[
+							["3a",3,3],
+							["1a",1,1],
+							["7a",7,7]
+						];
+
+						let b;
+						let G2=b=[
+							"4b","5b",["7b",7,7],
+							"9b",["1b",1,1],"2b",["3b",3,3]
+							];
+
+						let S={
+							3:[4,5,7,9,1,2,3],
+							1:[4,5,7,9,1,2,3],
+							7:[4,5,7,9,1,2,3]
+						};
+
+						let E=S[3].filter(x =>
+						S[1].includes(x) && S[7].includes(x)
+						);
+
+						let D={
+							"3a":["4b","5b","7b"],
+							"1a":["4b","5b","7b"],
+							"7a":["9b","1b","2b","3b"]
+						};
+
+						let P = {
+							0: {
+								"3a":[0.143, 0.143, 0.143, 0.143, 0.143, 0.143,  0.142],
+								"1a":[0.143, 0.143, 0.143, 0.143, 0.143, 0.143,  0.142],
+								"7a":[0.143, 0.143, 0.143, 0.143, 0.143, 0.143,  0.142]
+							},
+
+							1: {
+								"3a":[0.100, 0.100, 0.200, 0.100, 0.200, 0.100,  0.200],
+								"1a":[0.100, 0.100, 0.200, 0.100, 0.200, 0.100,  0.200],
+								"7a":[0.100, 0.100, 0.200, 0.100, 0.200, 0.100,  0.200]
+							}
+						};
+
+						function choose(origin, t) {
+						   	let destinations = D[origin];
+    							let probabilities = P[t][origin];
+
+						let r = Math.random();
+						let total =0;
+
+						for (let i=0; i < destinations.length; i++) {
+							total += probabilities[i];
+
+							if (r < total) {
+								return destinations[i];
+								}
+							}
+						}
+						
+						console.log("G1=a=", G1);
+						console.log("G2=b=", G2);
+
+						console.log("Sample Spaces:", S);
+						console.log("Shared Event:", E);
+
+						console.log("Destination Function D:", D);
+
+						for (let t=0; t <+ 1; t++) {
+							console.log("Time:", t);
+
+							for (let vertex of G1) {
+								let origin = vertex[0];
+								let next = choose(origin, t);
+
+							console.log(
+								origin, "->", next,
+								"Probability:", P[t][origin] [D[origin].indexOf(next)]
+								);
+							}
+						}
+
+					The cow and barn problem, the idea to find the route that minimizes the total distance; also known as the cow-culus problem. // NOTE: So, what we have done is D(a,t)->b, 
+					this selects a starting vertex, looks at current time, uses probability distribution for time, then, automatic destination selection. // // NOTE: Second, lets review a 
+					quick raional error message, we will call this our error number. What our error number is, is when doing square rooting in our head, suppose we are using 20 as our example, so √20,
+					we know 4²=16, and 5²=25, therefore, the square root of 20 is between 4 and 5, so we say 4.5. Now, √20≈4.5, but heres where the error comes in, if we square 4.5, so 4.5²=20.25, our
+					original number was only 20, our error number is 0.25. // // NOTE: Also Any#√Any#!=Domain Error. //
+
+					//	Let's talk about Position time for a moment, P(t)= 1. probability at a given time, 2. position as a function of time, 3. probability of arrival by time, 4. waiting time, 5. rate
+						of change, 6. time-dependent markov chain, 7. random walks over time.
+						1. P(Xt=j), 2. P(t), 3. P(T≤t), 4. P(T=t), 5. d P(t)/dt, 6. Pij(t), 7. x0,x1,x2,..	// 
