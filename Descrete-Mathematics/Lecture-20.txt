@@ -38,7 +38,7 @@ Weighted Graphs and Minimum Spanning Trees:	We will now "branch off" to describe
 									ww would have an additional subset of vertices that are connectable and part of our MST. For now ignore
 									G*={3,1,7,4,5,9,2}. // //
 
-									let a;
+								//	let a;
 									let G1=a=[
 										["3a", 3, 3],
 										["1a", 1, 1],
@@ -172,7 +172,7 @@ Weighted Graphs and Minimum Spanning Trees:	We will now "branch off" to describe
 									console.log("Determining Factors W(t):", W);
 									console.log("Graph Vertices V:", V);
 									console.log("Graph Edges:", Edges);
-									console.log("MST:", MST);
+									console.log("MST:", MST);	//
 							// ****Remember to add the First Derivative which is the slope function, as we get closer to zero, with our starting vertex, then proceed to our destination, 
 							we continue to our points, then to our slope, then to our First Derivative or our slope function(then we could raise or lower the function whilst maintaining
 							the same slope. **** // 
