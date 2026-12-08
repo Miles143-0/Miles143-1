@@ -3,7 +3,7 @@
 
 
 
-Weighted Graphs and Minimu Spanning Trees:	We will now "branch off" to describe aspecial kind of graph that arises in many applications of graph theory.
+Weighted Graphs and Minimum Spanning Trees:	We will now "branch off" to describe aspecial kind of graph that arises in many applications of graph theory.
 						A tree is a connected graph with no cycles, and an unconnected graph with no cycles is called a forest. Trees 
 						have a very simple structure that makes them useful for data storage and communication. The weights can repersent
 						distance, cost, time, energy, connection difficulty. MST which is Minimum Spanning Tree is a selection of edges that:
@@ -176,3 +176,201 @@ Weighted Graphs and Minimu Spanning Trees:	We will now "branch off" to describe 
 							// ****Remember to add the First Derivative which is the slope function, as we get closer to zero, with our starting vertex, then proceed to our destination, 
 							we continue to our points, then to our slope, then to our First Derivative or our slope function(then we could raise or lower the function whilst maintaining
 							the same slope. **** // 
+
+								let a;
+									let G1=a=[
+										["3a", 3, 3],
+										["1a", 1, 1],
+										["7a", 7, 7]
+									];
+
+									let b;
+									let G2=b=[
+										"4b",
+										"5b",
+										["7b", 7, 7],
+										"9b",
+										["1b", 1, 1],
+										"2b",
+										["3b", 3, 3]
+									];
+
+									let S = {
+										3: [4, 5, 7, 9, 1, 2],
+    										1: [4, 5, 7, 9, 2, 3],
+    										7: [4, 5, 9, 1, 2, 3]
+									}
+
+									let E = S[3].filter(x =>
+  					  					S[1].includes(x) && S[7].includes(x)
+									);
+
+									let D = {
+    										"3a": ["4b", "5b", "7b"],
+    										"1a": ["4b", "5b", "7b"],
+    										"7a": ["9b", "1b", "2b", "3b"]
+									};
+
+									let P = {
+										0: {
+											"3a":[0.143, 0.143, 0.143, 0.143, 0.143, 0.143,  0.142],
+											"1a":[0.143, 0.143, 0.143, 0.143, 0.143, 0.143,  0.142],
+											"7a":[0.143, 0.143, 0.143, 0.143, 0.143, 0.143,  0.142]
+										},
+
+										1: {
+											"3a":[0.100, 0.100, 0.200, 0.100, 0.200, 0.100,  0.200],
+											"1a":[0.100, 0.100, 0.200, 0.100, 0.200, 0.100,  0.200],
+											"7a":[0.100, 0.100, 0.200, 0.100, 0.200, 0.100,  0.200]
+										}
+									};
+
+									
+									function choose(origin, t) {
+						   				let destinations = D[origin];
+    										let probabilities = P[t][origin];
+
+										let r = Math.random();
+										let total =0;
+
+											for (let i=0; i < destinations.length; i++) {
+												total += probabilities[i];
+
+											if (r < total) {
+												return destinations[i];
+											}
+										}
+									}
+
+									let W = {
+										0: {
+											"4b":[0.143, 0.143, 0.143, 0.143, 0.143, 0.143,  0.142],
+											"5b":[0.143, 0.143, 0.143, 0.143, 0.143, 0.143,  0.142],
+											"7b":[0.143, 0.143, 0.143, 0.143, 0.143, 0.143,  0.142],
+											"9b":[0.143, 0.143, 0.143, 0.143, 0.143, 0.143,  0.142],
+											"1b":[0.143, 0.143, 0.143, 0.143, 0.143, 0.143,  0.142],
+											"2b":[0.143, 0.143, 0.143, 0.143, 0.143, 0.143,  0.142],
+											"3b":[0.143, 0.143, 0.143, 0.143, 0.143, 0.143,  0.142]
+									},
+
+										1: {
+											"4b":[0.100, 0.100, 0.200, 0.100, 0.200, 0.100,  0.200],
+											"5b":[0.100, 0.100, 0.200, 0.100, 0.200, 0.100,  0.200],
+											"7b":[0.100, 0.100, 0.200, 0.100, 0.200, 0.100,  0.200],
+											"9b":[0.100, 0.100, 0.200, 0.100, 0.200, 0.100,  0.200],
+											"1b":[0.100, 0.100, 0.200, 0.100, 0.200, 0.100,  0.200],
+											"2b":[0.100, 0.100, 0.200, 0.100, 0.200, 0.100,  0.200],
+											"3b":[0.100, 0.100, 0.200, 0.100, 0.200, 0.100,  0.200]
+										}
+									};
+
+									let V = [...new Set([
+										...G1.map(vertex => vertex[1]),
+										...G2.map(vertex => Array.isArray(vertex))
+										.map(vertex => vertex[1]),
+										4, 5, 9, 2
+										])
+									];
+
+									let Edges = Object.entries(D).flatMap(
+										([origin, destinations]) =>
+											destinations.map(destination => ({
+												from: origin,
+												to: destination
+										}))
+									);
+
+									let MST = {
+										vertices:[4,5,9,2],
+
+										edges: [
+											{from: 4, to: 5},
+											{from: 4, to: 9},
+											{from: 4, to: 2},
+											{from: 5, to: 9},
+											{from: 5, to: 2},
+											{from: 9, to: 2}
+										],
+
+										P: {
+											0:[null, null, null, null, null, null, null],
+											1:[null, null, null, null, null, null, null]
+										},
+
+										selectedEdges: [],
+										totalWeight: null,
+										complete: false
+									};
+
+									let Forest = {
+    										vertices: [4, 5, 9, 2],
+
+    										baseEdges: [
+        										{from: 4, to: 5, weight: null},
+        										{from: 5, to: 9, weight: null},
+        										{from: 9, to: 2, weight: null}
+    										],
+
+    									isolatedByTime: {
+        									0: [9, 2],
+        									1: [9, 2]
+    									},
+
+									edges: {},
+
+    									selectedIsolated: {},
+
+    									components: {
+        									0: [[4, 5, 9], [2]],
+        									1: [[4, 5], [9], [2]]
+    									},
+
+    									weights: {
+        									0: [],
+        									1: []
+    										}
+									};
+
+									function chooseIsolated(t) {
+										let candidates = Forest.isolatedByTime;
+
+										let selected = candidates[t % candidates.length];
+
+										Forest.selectedIsolated[t] = selected;
+
+										Forest.edges[t] = Forest.baseEdges.filter(edge =>
+											edge.from !== selected &&
+											edge.to !== selected
+										);
+
+										Forest.components[t] = [
+											Forest.vertices.filter(x => x !== selected),
+											[selected]
+										];
+
+										return selected;
+									}
+
+									for (let t=0; t < 4; t++) {
+										chooseIsolated(t);
+
+										}
+									
+									console.log("G1=a:", G1);
+									console.log("G2=b:", G2);
+									console.log("Sample Spaces:", S);
+									console.log("Shared Event E:", E);
+									console.log("Destination Function D:", D);
+									console.log("Destination Probabilities P(t):", P);
+									console.log("Determining Factors W(t):", W);
+									console.log("Graph Vertices V:", V);
+									console.log("Forest:", Forest);
+									console.log("Isolated at t=0:", getisolatedVertex(0));
+									console.log("Isolated at t=1:", getisolatedVertex(1));
+									console.log("Graph Edges:", Edges);
+									console.log("MST:", MST);
+									console.log("Time:", t);
+									console.log("Seleceted isolated vertex:", Forest.selectedIsolated[t]);
+									console.log("Remaining edges:", Forest.edges[t]);
+									console.log("Components:", Forest.components[t]);
+									console.log("Weights:", Forest.weights[t]);
