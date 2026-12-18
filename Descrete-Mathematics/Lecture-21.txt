@@ -2,7 +2,17 @@
 
 
 
-Planarity-When can a Graph Be Untangled:				let a;
+Planarity-When can a Graph Be Untangled:		We will	now introduce the notation of planar graph, which is a graph that can be drawn on a sheet of paper,
+							or any flat surface, that in such a way that none of the edges cross. // NOTE: one important formula for a 
+							planar graph is Euler's formula V-E+F=2. V=number of vertices, E=number of edges, F=number of faces. // 
+							Our mathetical rules for our entire code is/are we'll include a,b,S,E,D from our previous Lecture-19.txt 
+							file with the rule is aᵢ≠bⱼ, while our rule for these spaces is E=S₃∩S₁∩S₇, while I₉=∫₀¹ 9t dt, I₂=∫₀¹ 2t dt 
+							for our integrals 9 and 2. Since we've added our 
+
+
+
+
+									let a;
 									let G1=a=[
 										["3a", 3, 3],
 										["1a", 1, 1],
@@ -208,6 +218,26 @@ Planarity-When can a Graph Be Untangled:				let a;
 									function getisolatedVertex(t) {
     										return Forest.selectedIsolated[t];
 										}
+
+									// Integral for vertex 9
+									function integral9(t) {
+										return (9 *t *t)/2;
+									}
+
+									// Integral for vertex 2
+									function integral2(t) {
+										return (2 *t *t)/2;
+									}
+
+									// Calculate each integral independently from 0 to 1
+									let I9 = integral9(1) - integral9(0);
+									let I2 = integral2(1) - integral2(0);
+
+									// Keep both results seperate
+									Forest.integratedWeights = {
+										9: I9,
+										2: I2
+									};
 									
 									console.log("G1=a:", G1);
 									console.log("G2=b:", G2);
@@ -231,3 +261,5 @@ Planarity-When can a Graph Be Untangled:				let a;
 									console.log("Remaining edges:", Forest.edges[t - 1]);
 									console.log("Components:", Forest.components[t - 1]);
 									console.log("Weights:", Forest.weights[t - 1]);
+									console.log("Integral of vertex 9:", I9);
+									console.log("Integral of vertex 2:", I2);
