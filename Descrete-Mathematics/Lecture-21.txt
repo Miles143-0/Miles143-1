@@ -7,7 +7,7 @@ Planarity-When can a Graph Be Untangled:		We will	now introduce the notation of 
 							planar graph is Euler's formula V-E+F=2. V=number of vertices, E=number of edges, F=number of faces. // 
 							Our mathetical rules for our entire code is/are we'll include a,b,S,E,D from our previous Lecture-19.txt 
 							file with the rule is aᵢ≠bⱼ, while our rule for these spaces is E=S₃∩S₁∩S₇, while I₉=∫₀¹ 9t dt, I₂=∫₀¹ 2t dt 
-							for our integrals 9 and 2. Since we've added our 
+							for our integrals 9 and 2.
 
 
 
