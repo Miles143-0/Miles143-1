@@ -128,7 +128,7 @@ Planarity-When can a Graph Be Untangled:		We will	now introduce the notation of 
 											[5, 7],
 											[9, 2],
 											[9, 7],
-											[9, 2]
+											[2, 7]
 										],
 
 										complete: true,
