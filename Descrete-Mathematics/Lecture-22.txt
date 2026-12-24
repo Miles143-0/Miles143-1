@@ -18,8 +18,9 @@ Coloring Graphs and Maps:	Whats does coloring a graph mean? Graph coloring is th
 				rule. // NOTE: Rule: Any two vertices connected by an edge must have different colors. //
 				II. 5-Color Theorem: Every planar map can be colored using no more than five colors so that no two neighboring regions have the same color.
 				III. 6-Color Theorem: Every planar graph can be properly colored using no more than six colors.
-				IV.
+				IV. 5-Color Theorem: Every planar map can be colored using no more than five colors.
 				V. 4-Color Theorem: Any planar map can be colored using no more than four colors so that no two neighboring regions have the same color.
+					Lemma: a mathematical statement used as a stepping stone to prove a larger more complicated statement.
 									
 									let a;
 									let G1=a=[
