@@ -125,51 +125,7 @@ Coloring Graphs and Maps:	Whats does coloring a graph mean? Graph coloring is th
 										}))
 									);
 
-									let GraphColoring = {
-										palette: [
-											"Red",
-											"Blue",
-											"Green",
-											"Yellow"
-										],
-
-										G1: G1,
-										G2: G2,
-
-										colors: {
-											"3a": "Red",
-											"1a": "Blue",
-											"7a": "Yellow",
-
-											"4b": "Green",
-											"5b": "Green",
-											"7b": "Green",
-											"9b": "Red",
-											"1b": "Blue",
-											"2b": "Red",
-											"3b": "Blue"
-										},
-
-										edges: Edges,
-
-										isProperColoring: function() {
-											return this.edges.every(edge =>
-												this.colors[edge.from] !==
-												this.colors[edge.to]
-												);
-											},
-
-										noSelfConnections: function() {
-											return this.edges.every(edge => {
-												let from = Number(edge.from.match(/\d+/)[0]);
-												let to = Number(edge.to.match(/\d+/)[0]);
-
-												return from !== to;
-												});
-											}
-										};
-										
-										let Planarity = {
+									let Planarity = {
 										vertices: [4, 5, 9, 2, 7],
 
 										edges: [
@@ -191,6 +147,48 @@ Coloring Graphs and Maps:	Whats does coloring a graph mean? Graph coloring is th
 
 										crossingAllowed: false
 									};
+
+									let GraphColoring = {
+    										palette: [
+        										"Red",
+        										"Blue",
+       		 									"Green",
+        										"Yellow",
+        										"Gray"
+    										],
+
+    										G1: G1,
+    										G2: G2,
+
+    										vertices: Planarity.vertices,
+
+    										colors: {
+        										4: "Red",
+        										5: "Blue",
+        										9: "Green",
+        										2: "Yellow",
+        										7: "Gray"
+    										},
+
+    										edges: Planarity.edges,
+
+    										isProperColoring: function() {
+       											return this.edges.every(edge =>
+            											this.colors[edge[0]] !==
+            											this.colors[edge[1]]
+        										);
+    										},
+
+    										noSelfConnections: function() {
+        										return this.edges.every(edge => {
+            											let from = edge[0];
+            											let to = edge[1];
+
+											            return from !== to;
+        										});
+    										}
+									};
+
 									let MST = {
 										vertices:[4,5,9,2],
 
@@ -305,15 +303,19 @@ Coloring Graphs and Maps:	Whats does coloring a graph mean? Graph coloring is th
 									console.log("Isolated at t=0:", getisolatedVertex(0));
 									console.log("Isolated at t=1:", getisolatedVertex(1));
 									console.log("Graph Edges:", Edges);
-									console.log("Graph Coloring", GraphColoring);
-									console.log("Four Colors:", GraphColoring.palette);
-									console.log("Vertex Colors:", GraphColoring.colors);
-									console.log("Proper Coloring:", GraphColoring.isProperColoring());
-									console.log("No Self Connections:", GraphColoring.noSelfConnections());
 									console.log("Planarity:", Planarity);
 									console.log("Vertices:", Planarity.vertices.length);
 									console.log("Edges:", Planarity.edges.length);
 									console.log("Can be untangled:", Planarity.planar);
+									console.log("Graph Coloring", GraphColoring);
+									console.log("G1:", GraphColoring.G1);
+									console.log("G2:", GraphColoring.G2);
+									console.log("Five Colors:", GraphColoring.palette);
+									console.log("K5 Vertices:", GraphColoring.vertices);
+									console.log("Vertex Colors:", GraphColoring.colors);
+									console.log("K5 Edges:", GraphColoring.edges);
+									console.log("Proper Coloring:", GraphColoring.isProperColoring());
+									console.log("No Self Connections:", GraphColoring.noSelfConnections());
 									console.log("MST:", MST);
 									console.log("Time:", t - 1);
 									console.log("Seleceted isolated vertex:", Forest.selectedIsolated[t - 1]);
