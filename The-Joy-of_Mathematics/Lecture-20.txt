@@ -4,13 +4,15 @@
 
 The Joy of Integral Calculus:	Calculus is broken into two parts: differential calculus, and integral calculus, these are used to calculate quantities,
 				assorted with curves using lines associated with straight lines. This is called an integral, the symbol used for this is ∫. 
-				This tells our notation to add up many small pieces to find a total. 
+				This tells our notation to add up many small pieces to find a total. Integral comes from the word integration.
 				// NOTE: The rule of this symbol is to add one to the exponent(the little number above the x) and then divide the 
 					coeffient(the number in front of the x). Integration accumulates quantities over an interval. //
 
 				Suppose we leave off with our code using nine and two as our position in time variables. Now, let's move forward creating seperate
 				integrals onee for each nine and two. Our mathetical rules for our entire code is/are we'll include a,b,S,E,D from our previous Lecture-19.txt 
 				file with the rule is aᵢ≠bⱼ, while our rule for these spaces is E=S₃∩S₁∩S₇, while I₉=∫₀¹ 9t dt, I₂=∫₀¹ 2t dt for our integrals 9 and 2.
+				// The symbol ∫ is an elongated "s", where "s" stands for sum. Also, if two functions have the same derivitive, then those two functions
+				differ by a constant. //
 
 									let a;
 									let G1=a=[
@@ -128,7 +130,7 @@ The Joy of Integral Calculus:	Calculus is broken into two parts: differential ca
 											[5, 7],
 											[9, 2],
 											[9, 7],
-											[9, 2]
+											[2, 7]
 										],
 
 										complete: true,
